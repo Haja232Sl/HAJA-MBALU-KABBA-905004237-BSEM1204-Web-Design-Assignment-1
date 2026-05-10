@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haja Mbalu Kabba | Web Design Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f4f0;
+      --accent: #c8f542;
+      --mid: #1c1c1c;
+      --muted: #666;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8vw;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,245,66,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,245,66,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 8vw;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── CONTACT SECTION ─────────────────────────── */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 24px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--white);
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .social-item:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--mid);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .social-item:hover .social-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .social-item:hover .social-icon svg {
+      stroke: var(--black);
+    }
+
+    .social-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .social-text strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .form-group input, 
+    .form-group textarea {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus, 
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200,245,66,0.05);
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #b5e03b;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+    }
+
+    .header-tag {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .header-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 10vw, 120px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .header-name span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .header-program {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-program strong { color: var(--white); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      right: 8vw;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* ── SHARED SECTION ──────────────────────────── */
+    section {
+      padding: 96px 8vw;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 40px;
+      color: var(--white);
+    }
+
+    /* ── BIO ─────────────────────────────────────── */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .bio-text {
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(245,244,240,0.75);
+    }
+
+    .bio-text p + p { margin-top: 20px; }
+
+    .bio-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .stat-box {
+      background: var(--mid);
+      padding: 28px 24px;
+    }
+
+    .stat-box:first-child { border-radius: 12px 0 0 0; }
+    .stat-box:nth-child(2) { border-radius: 0 12px 0 0; }
+    .stat-box:nth-child(3) { border-radius: 0 0 0 12px; }
+    .stat-box:last-child { border-radius: 0 0 12px 0; }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ── WHY WEB DESIGN ──────────────────────────── */
+    #why { background: var(--mid); }
+
+    .why-card {
+      max-width: 700px;
+    }
+
+    .why-text {
+      font-size: 22px;
+      line-height: 1.7;
+      color: rgba(245,244,240,0.8);
+      font-weight: 300;
+    }
+
+    .why-text em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .why-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .pillar {
+      padding: 10px 20px;
+      border: 1px solid rgba(200,245,66,0.25);
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── CAREER GOALS ────────────────────────────── */
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 800px;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px 32px;
+      background: var(--mid);
+    }
+
+    .goal-item:first-child { border-radius: 12px 12px 0 0; }
+    .goal-item:last-child { border-radius: 0 0 12px 12px; }
+
+    .goal-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 28px;
+      padding-top: 2px;
+    }
+
+    .goal-content h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .goal-content p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      padding: 60px 8vw;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .footer-university {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-meta {
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-meta span {
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header id="home">
+    <nav class="nav">
+      <div class="nav-logo">Haja Mbalu Kabba.</div>
+      <ul class="nav-links">
+        <li><a href="#bio">About</a></li>
+        <li><a href="#why">Why Design</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tag">Web Design · Semester 04</div>
+    <h1 class="header-name">
+      Haja Mbalu Kabba
+      <span>Portfolio.</span>
+    </h1>
+    <p style="font-size:16px; color:var(--muted); max-width:440px; margin-top:20px; line-height:1.7;">
+      BSEM Student from the Faculty of FICT at Limkokwing University of Creative Technology, Sierra Leone.
+    </p>
+    <div class="header-program">
+      Class: <strong>BSEM1204</strong>
+    </div>
+
+    <div class="scroll-hint">Scroll to explore</div>
+  </header>
+
+  <!-- ── BIO ───────────────────────────────────── -->
+  <section id="bio">
+    <div class="section-number">01 — Short Bio</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>
+          I go by <strong style="color:var(--white)">Haja Mbalu Kabba</strong> — a passionate BSEM student from the Faculty of FICT at
+          Limkokwing University of Creative Technology, Sierra Leone. I'm driven by the
+          intersection of technology, design, and human experience.
+        </p>
+        <p>
+          Growing up in Freetown, I was always fascinated by how digital spaces could
+          transform the way people connect and create. That curiosity led me to pursue
+          a degree in BSEM at the Faculty of FICT, where I found my calling
+          in web design and digital product development.
+        </p>
+        <p>
+          When I'm not coding or sketching interfaces, I'm exploring emerging trends
+          in AI, creative technology, and the African digital economy.
+        </p>
+      </div>
+      <div class="bio-stats">
+        <div class="stat-box">
+          <div class="stat-label">University</div>
+          <div class="stat-value">Limkokwing UCT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Campus</div>
+          <div class="stat-value">Sierra Leone</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Semester</div>
+          <div class="stat-value">04 (2026)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Focus</div>
+          <div class="stat-value">Web & UI Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY WEB DESIGN ─────────────────────────── -->
+  <section id="why">
+    <div class="section-number">02 — Why I Study Web Design</div>
+    <h2 class="section-title">My Motivation</h2>
+    <div class="why-card">
+      <p class="why-text">
+        The web is the most <em>democratic canvas</em> ever created — anyone,
+        anywhere, can build something the whole world can see. I study web design
+        because I want to give African businesses, communities, and voices a
+        <em>stronger presence</em> on that canvas.
+      </p>
+      <p class="why-text" style="margin-top: 24px;">
+        Design is problem-solving with <em>beauty</em>. Every pixel decision,
+        every layout choice, every color pairing communicates something.
+        I want to master that language and use it to build products that
+        are not just functional, but <em>genuinely memorable</em>.
+      </p>
+      <div class="why-pillars">
+        <span class="pillar">Creative expression</span>
+        <span class="pillar">Problem solving</span>
+        <span class="pillar">African digital growth</span>
+        <span class="pillar">User empathy</span>
+        <span class="pillar">Tech entrepreneurship</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAREER GOALS ───────────────────────────── -->
+  <section id="goals">
+    <div class="section-number">03 — Career Goals</div>
+    <h2 class="section-title">Where I'm Headed</h2>
+    <div class="goals-list">
+      <div class="goal-item">
+        <div class="goal-num">01</div>
+        <div class="goal-content">
+          <h3>Become a Full-Stack Web Developer</h3>
+          <p>Master both front-end design and back-end engineering to build complete, production-ready web applications from scratch.</p>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-num">02</div>
+        <div class="goal-content">
+          <h3>Launch a Creative Tech Studio</h3>
+          <p>Found a design and development studio in Sierra Leone that serves local businesses and helps them compete in the digital economy.</p>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-num">03</div>
+        <div class="goal-content">
+          <h3>Contribute to Open Source</h3>
+          <p>Give back to the developer community by building and maintaining open-source tools used by designers and developers across Africa.</p>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-num">04</div>
+        <div class="goal-content">
+          <h3>Mentor the Next Generation</h3>
+          <p>Teach web development and digital literacy to young people in Sierra Leone, helping grow the local tech talent pipeline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ──────────────────────────────────── -->
+  <section id="contact">
+    <div class="section-number">04 — Get In Touch</div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2 class="section-title">Let's build something together.</h2>
+        <p>
+          I'm always open to new opportunities, creative collaborations, or 
+          just a friendly chat about design and technology.
+        </p>
+
+        <div class="social-links">
+          <!-- WhatsApp -->
+          <a href="https://wa.me/#" class="social-item">
+            <div class="social-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <div class="social-text">
+              <span>Message me</span>
+              <strong>WhatsApp</strong>
+            </div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/#" class="social-item">
+            <div class="social-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </div>
+            <div class="social-text">
+              <span>Follow me</span>
+              <strong>Instagram</strong>
+            </div>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:hello@haja.com" class="social-item">
+            <div class="social-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <div class="social-text">
+              <span>Email me</span>
+              <strong>hello@haja.com</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="purpose">Purpose of Reaching Out</label>
+          <input type="text" id="purpose" placeholder="e.g. Project Inquiry, Mentorship, Collaboration" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message / Problem</label>
+          <textarea id="message" rows="5" placeholder="How can I help you?" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+          Send Message
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-name">Haja Mbalu Kabba.</div>
+        <p style="font-size:13px; color:var(--muted); margin-top:8px;">BSEM Student (FICT) · Web Designer · Builder</p>
+      </div>
+      <div class="footer-university">
+        <div style="color:var(--white); font-weight:600; margin-bottom:4px;">Limkokwing University of Creative Technology</div>
+        <div>Faculty of FICT</div>
+        <div>Sierra Leone Campus</div>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        ©️ Haja Mbalu Kabba · BSEM1204 · Semester 04 · 905004237 · 2026
+      </div>
+      <div class="footer-meta">
+        <span>March – July 2026</span>
+        <span>Semester 04</span>
+        <span>Web Design Assignment</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
